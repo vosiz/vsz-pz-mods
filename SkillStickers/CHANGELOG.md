@@ -2,4 +2,7 @@
 
 ## Current version
 
-Nothing released yet.
+### 1.0.0 - First release
+- stickers on skill tapes
+- stickers on skill books
+- XP label on tapes
