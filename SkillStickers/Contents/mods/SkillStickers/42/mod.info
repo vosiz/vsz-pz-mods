@@ -1,0 +1,5 @@
+name=[VSZ] Skill Stickers
+id=SkillStickers
+description=Stickers on skill VHS tapes and skill books: which skill they teach and how much XP a tape gives.
+require=\VSZUtilsLib
+versionMin=42.0

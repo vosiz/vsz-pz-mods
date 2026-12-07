@@ -1,0 +1,5 @@
+name=[VSZ] Gear Loadouts
+id=GearLoadouts
+description=Save your complete gear as named loadouts and top up whatever is missing from nearby containers.
+require=\VSZUtilsLib
+versionMin=42.0

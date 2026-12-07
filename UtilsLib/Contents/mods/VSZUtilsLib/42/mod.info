@@ -1,0 +1,4 @@
+name=[VSZ] UtilsLib
+id=VSZUtilsLib
+description=Shared utilities for [VSZ] mods. Does nothing on its own.
+versionMin=42.0
