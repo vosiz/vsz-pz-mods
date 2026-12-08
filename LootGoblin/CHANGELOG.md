@@ -2,4 +2,9 @@
 
 ## Current version
 
-Nothing released yet.
+### 1.0.0 - First release
+- tracked containers
+- shared tracked containers
+- counts in item tooltips
+- tracking marks
+- auto unwanted
