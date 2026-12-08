@@ -26,8 +26,9 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Item tooltip lines
 - [x] Container ids, names and icons
 - [x] Container button menu and overlays
+- [x] Steam Workshop release
 ## Setup
-Players: enable `[VSZ] UtilsLib` together with the mod that needs it. Manual install: copy `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.
+Players: subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853151885) and enable `[VSZ] UtilsLib` together with the mod that needs it. On a dedicated server add `3853151885` to `WorkshopItems=` and `VSZUtilsLib` to `Mods=`, before the mods that need it. Manual install: copy `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.
 
 Modders: add `require=\VSZUtilsLib` to your `mod.info`, then `require` the module you need in your Lua file. Everything lives in the global table `VSZUtilsLib`.
 
