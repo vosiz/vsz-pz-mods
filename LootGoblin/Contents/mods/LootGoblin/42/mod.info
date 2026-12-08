@@ -1,5 +1,5 @@
 name=[VSZ] LootGoblin
 id=LootGoblin
-description=Register your storage crates and always know what you already have at home and where.
+description=Track your storage crates and always know what you already have at home and where.
 require=\VSZUtilsLib
 versionMin=42.0
