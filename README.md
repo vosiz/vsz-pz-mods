@@ -5,6 +5,6 @@ MIT, use it however you like.
 - [UtilsLib](UtilsLib) - shared utilities for the other mods, does nothing on its own ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853151885))
 - [Skill Stickers](SkillStickers) - stickers on skill VHS tapes and skill books ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853161714))
 - [LootGoblin](LootGoblin) - tracked storage crates, know what you already have at home ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853162137))
-- [Gear Loadouts](GearLoadouts) - named gear loadouts, top up what is missing from nearby containers
+- [Gear Loadouts](GearLoadouts) - named gear loadouts, top up what is missing from nearby containers ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853621360))
 ## Releases
 Each mod is versioned on its own; tags are `<folder>-<version>`, e.g. `SkillStickers-1.0.0`.
