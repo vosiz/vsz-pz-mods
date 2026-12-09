@@ -6,7 +6,7 @@ MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42
 - Singleplayer and multiplayer
-- [VSZ] UtilsLib 1.1.0 or newer (mod id `VSZUtilsLib`)
+- [[VSZ] UtilsLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3853151885) 1.1.0 or newer (mod id `VSZUtilsLib`)
 ## Bug tracker
 No tracked issues. Report problems in [GitHub issues](https://github.com/vosiz/vsz-pz-mods/issues).
 ## Features
@@ -24,6 +24,7 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Counts in item tooltips
 - [x] Marks on containers and items
 - [x] Unwanted for items you have at home
+- [x] Steam Workshop release
 ## Setup
-Enable `[VSZ] UtilsLib` and `[VSZ] LootGoblin` in the mod list. On a dedicated server add both mod ids to `Mods=`, UtilsLib first.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853162137); UtilsLib comes with it as a required item. Enable `[VSZ] UtilsLib` and `[VSZ] LootGoblin` in the mod list. On a dedicated server add `3853151885;3853162137` to `WorkshopItems=` and `VSZUtilsLib;LootGoblin` to `Mods=`, UtilsLib first.
 Manual install: copy `Contents/mods/LootGoblin` and UtilsLib's `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.
