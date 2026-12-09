@@ -2,4 +2,9 @@
 
 ## Current version
 
-Nothing released yet.
+### 1.0.0 - First release
+- named loadouts, new and resave
+- switching loadouts from nearby containers
+- surplus to the clicked container or the floor
+- tool slots, hands and bag contents
+- report of missing items
