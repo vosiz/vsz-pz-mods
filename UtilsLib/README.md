@@ -1,7 +1,7 @@
 # UtilsLib
 Shared code for [VSZ] Project Zomboid (Build 42) mods. Does nothing on its own; other mods require it.
 ## Motivation
-Several of my mods need the same pieces: drawing extra marks over item icons, knowing which skill a tape or book teaches, extra lines in item tooltips, working with storage containers, logging with a mod prefix. Instead of copying them into every mod, they live here once. Other modders are welcome to use it too. The API only grows: nothing gets renamed or removed, so a mod built on an older version keeps working.
+Several of my mods need the same pieces: drawing extra marks over item icons, knowing which skill a tape or book teaches, extra lines in item tooltips, working with storage containers and the hotbar, logging with a mod prefix. Instead of copying them into every mod, they live here once. Other modders are welcome to use it too. The API only grows: nothing gets renamed or removed, so a mod built on an older version keeps working.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42
@@ -17,6 +17,8 @@ No tracked issues. Report problems in [GitHub issues](https://github.com/vosiz/v
 - `ContainerLook` - a container's name, icon and color, optionally from a container rename mod
 - `ContainerMenu` - your own options in the right-click menu of a container button
 - `ContainerButtonOverlay` - draw your own marks over container buttons in the loot window
+- `NearbyContainers` - the containers the loot window shows, floor included
+- `DetachAction` - take an item off a tool slot (belt, holster, back) with the right animation
 
 Feature status in the [Roadmap](#roadmap).
 ## Roadmap
@@ -26,6 +28,7 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Item tooltip lines
 - [x] Container ids, names and icons
 - [x] Container button menu and overlays
+- [x] Nearby containers and hotbar detach
 - [x] Steam Workshop release
 ## Setup
 Players: subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853151885) and enable `[VSZ] UtilsLib` together with the mod that needs it. On a dedicated server add `3853151885` to `WorkshopItems=` and `VSZUtilsLib` to `Mods=`, before the mods that need it. Manual install: copy `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.
@@ -138,3 +141,15 @@ end
 VSZUtilsLib.ContainerButtonOverlay.Register("MyMod", DrawMyMark)
 ```
 Your draw function runs after the game has drawn the button, in the button's own coordinates. Same register and error rules as `IconOverlay`.
+
+**NearbyContainers** (client)
+```lua
+local containers = VSZUtilsLib.NearbyContainers.ForPlayer(player:getPlayerNum(), true)
+```
+- `ForPlayer(player_num, refresh)` - list of the containers the player's loot window shows, the floor included; with `refresh` the window is rebuilt first, so items dropped a moment ago are in the floor list too
+
+**DetachAction** (client)
+```lua
+ISTimedActionQueue.add(VSZUtilsLib.DetachAction:new(player, item))
+```
+The game's `ISDetachItemHotbar` waits for an animation event that only comes when the slot animation was picked before the action starts. This action picks it when it starts, so several detaches can wait in the queue at once.

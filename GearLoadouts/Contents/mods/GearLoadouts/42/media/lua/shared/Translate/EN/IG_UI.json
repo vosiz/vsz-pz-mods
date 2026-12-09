@@ -1,0 +1,10 @@
+{
+    "IGUI_GearLoadouts_EnterName": "Loadout name:",
+    "IGUI_GearLoadouts_NameTooLong": "Name is longer than %1 characters",
+    "IGUI_GearLoadouts_NameTaken": "Loadout %1 already exists",
+    "IGUI_GearLoadouts_Saved": "Loadout %1 saved",
+    "IGUI_GearLoadouts_Ready": "Loadout %1 ready",
+    "IGUI_GearLoadouts_Missing": "Missing: %1",
+    "IGUI_GearLoadouts_NoRoom": "No room for: %1",
+    "IGUI_GearLoadouts_NoSlot": "No tool slot for: %1"
+}
