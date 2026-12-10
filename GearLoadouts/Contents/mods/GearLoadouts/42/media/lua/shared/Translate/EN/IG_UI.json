@@ -6,5 +6,13 @@
     "IGUI_GearLoadouts_Ready": "Loadout %1 ready",
     "IGUI_GearLoadouts_Missing": "Missing: %1",
     "IGUI_GearLoadouts_NoRoom": "No room for: %1",
-    "IGUI_GearLoadouts_NoSlot": "No tool slot for: %1"
+    "IGUI_GearLoadouts_NoSlot": "No tool slot for: %1",
+    "IGUI_GearLoadouts_Title": "Gear Loadouts",
+    "IGUI_GearLoadouts_Rename": "Rename",
+    "IGUI_GearLoadouts_Copy": "Copy",
+    "IGUI_GearLoadouts_Delete": "Delete",
+    "IGUI_GearLoadouts_RenameTo": "Rename loadout to:",
+    "IGUI_GearLoadouts_CopyAs": "Copy loadout as:",
+    "IGUI_GearLoadouts_CopyName": "%1 - copy",
+    "IGUI_GearLoadouts_ConfirmDelete": "Delete loadout %1?"
 }

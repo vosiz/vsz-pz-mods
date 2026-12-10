@@ -3,6 +3,8 @@ require "VSZUtilsLib/ContainerMenu"
 require "GearLoadouts/Storage"
 require "GearLoadouts/Snapshot"
 require "GearLoadouts/Applier"
+require "GearLoadouts/NameDialog"
+require "GearLoadouts/Window"
 
 local Menu = {}
 GearLoadouts.Menu = Menu
@@ -10,42 +12,40 @@ GearLoadouts.Menu = Menu
 local Storage       = GearLoadouts.Storage
 local Snapshot      = GearLoadouts.Snapshot
 local Applier       = GearLoadouts.Applier
+local NameDialog    = GearLoadouts.NameDialog
+local Window        = GearLoadouts.Window
 local ContainerMenu = VSZUtilsLib.ContainerMenu
 
-local MAX_NAME_LENGTH = 40
+function Menu.OnManage(player)
 
-function Menu.OnNew(player)
-
-    local modal = ISTextBox:new(0, 0, 280, 180, getText("IGUI_GearLoadouts_EnterName"), "", nil, Menu.OnNameEntered, player:getPlayerNum(), player)
-    modal:initialise()
-    modal:addToUIManager()
+    Window.Open(player)
 
 end
 
--- First argument is the text box target, unused
-function Menu.OnNameEntered(target, button, player)
-
-    if button.internal ~= "OK" then
-        return
-    end
-
-    local name = string.gsub(button.parent.entry:getText(), "^%s*(.-)%s*$", "%1")
-    if name == "" then
-        return
-    end
-
-    if string.len(name) > MAX_NAME_LENGTH then
-        HaloTextHelper.addBadText(player, getText("IGUI_GearLoadouts_NameTooLong", MAX_NAME_LENGTH))
-        return
-    end
-
-    if Storage.Find(player, name) ~= nil then
-        HaloTextHelper.addBadText(player, getText("IGUI_GearLoadouts_NameTaken", name))
-        return
-    end
+-- Target and source are unused for a new loadout
+function Menu.OnNameEntered(target, player, name, source)
 
     Storage.Add(player, Snapshot.Take(player, name))
     HaloTextHelper.addGoodText(player, getText("IGUI_GearLoadouts_Saved", name))
+
+    if Window.instance ~= nil then
+        Window.instance:Refresh(name)
+    end
+
+end
+
+function Menu.OnNew(player)
+
+    local request = {}
+    request.player    = player
+    request.title     = getText("IGUI_GearLoadouts_EnterName")
+    request.text      = ""
+    request.own_name  = nil
+    request.source    = nil
+    request.target    = nil
+    request.on_accept = Menu.OnNameEntered
+
+    NameDialog.Open(request)
 
 end
 
@@ -70,6 +70,7 @@ function Menu.AddSubmenu(context, player, target)
 
     context:addSubMenu(option, submenu)
 
+    submenu:addOption(getText("ContextMenu_GearLoadouts_Manage"), player, Menu.OnManage)
     submenu:addOption(getText("ContextMenu_GearLoadouts_New"), player, Menu.OnNew)
 
     local current = Storage.GetCurrent(player)
