@@ -1,5 +1,6 @@
 {
     "ContextMenu_GearLoadouts": "Gear Loadouts",
+    "ContextMenu_GearLoadouts_Manage": "-- Management --",
     "ContextMenu_GearLoadouts_New": "-- New Loadout --",
     "ContextMenu_GearLoadouts_Resave": "Resave Loadout (%1)"
 }

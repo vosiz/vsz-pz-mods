@@ -6,14 +6,16 @@ MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42
 - Singleplayer and multiplayer
-- [VSZ] UtilsLib 1.2.0 or newer (mod id `VSZUtilsLib`)
+- [[VSZ] UtilsLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3853151885) 1.2.0 or newer (mod id `VSZUtilsLib`)
 ## Bug tracker
-Known: while switching, everything you are going to wear or hold passes through your main inventory first, so a big loadout weighs you down for a moment. Report problems in [GitHub issues](https://github.com/vosiz/vsz-pz-mods/issues).
+No known issues. Report problems in [GitHub issues](https://github.com/vosiz/vsz-pz-mods/issues).
 ## Features
 - Right-click the floor or a container button in the loot window, `Gear Loadouts` submenu
 - `-- New Loadout --` saves what you have on you under a name: worn clothes and bags, both hands, tool slots (belt, holster, back) and everything you carry, including the contents of your bags
 - `Resave Loadout` overwrites the loadout you are wearing; loadouts stay listed in the order you created them
+- `-- Management --` opens a window with your loadouts: rename, copy or delete them; a name that is taken or too long cannot be saved
 - Clicking a loadout switches to it: what the loadout does not contain goes off into the container you clicked, or onto the floor
+- Switching goes one item at a time, so you never carry both sets at once
 - What is missing is taken from your own gear and all containers in reach, also from bags lying in them; the saved item first, otherwise the same kind of item in the best condition
 - Things that already sit where the loadout wants them stay where they are
 - Clothes go on first, then bags and belts, then the tool slots they add
@@ -27,8 +29,9 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Switching with surplus to the clicked container or the floor
 - [x] Tool slots, hands and bag contents
 - [x] Report of missing items
-- [ ] Rename and delete loadouts
+- [x] Rename, copy and delete loadouts
 - [ ] Loadouts shared between characters
-- [ ] Steam Workshop release
+- [x] Steam Workshop release
 ## Setup
-Manual install: copy `Contents/mods/GearLoadouts` and UtilsLib's `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder and enable `[VSZ] UtilsLib` and `[VSZ] Gear Loadouts` in the mod list. On a dedicated server add `VSZUtilsLib;GearLoadouts` to `Mods=`, UtilsLib first.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853621360); UtilsLib comes with it as a required item. Enable `[VSZ] UtilsLib` and `[VSZ] Gear Loadouts` in the mod list. On a dedicated server add `3853151885;3853621360` to `WorkshopItems=` and `VSZUtilsLib;GearLoadouts` to `Mods=`, UtilsLib first.
+Manual install: copy `Contents/mods/GearLoadouts` and UtilsLib's `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.

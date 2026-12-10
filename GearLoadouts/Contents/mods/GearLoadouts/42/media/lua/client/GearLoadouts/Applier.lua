@@ -59,7 +59,20 @@ local function Move(player, pending, item, destination)
 
 end
 
-local function TakeOff(player, plan, bags)
+-- Leaves right away, so it never piles up in the inventory
+local function MoveOut(player, plan, job, pending, item)
+
+    if plan.used[item:getID()] ~= nil then
+        return
+    end
+
+    if not Move(player, pending, item, job.target) then
+        Move(player, pending, item, job.floor)
+    end
+
+end
+
+local function TakeOff(player, plan, job, pending, bags)
 
     local worn = player:getWornItems()
 
@@ -69,6 +82,7 @@ local function TakeOff(player, plan, bags)
         if item ~= nil and not player:isHandItem(item) and not Items.IsKey(item) then
             if item:IsInventoryContainer() == bags and not IsKept(plan, item) then
                 ISTimedActionQueue.add(ISUnequipAction:new(player, item, ACTION_TIME))
+                MoveOut(player, plan, job, pending, item)
             end
         end
     end
@@ -87,15 +101,18 @@ local function IsInsideSurplus(plan, record)
 
 end
 
-local function MoveSurplus(player, plan, job)
+-- Carried or inside a bag, not worn, held or attached
+local function IsLoose(record)
 
-    local pending = {}
+    return record.place == "carried" or string.sub(record.place, 1, 3) == "in:"
+
+end
+
+local function MoveLoose(player, plan, job, pending)
 
     for id, record in pairs(plan.pool.by_id) do
-        if record.on_player and plan.used[id] == nil and not IsInsideSurplus(plan, record) then
-            if not Move(player, pending, record.item, job.target) then
-                Move(player, pending, record.item, job.floor)
-            end
+        if record.on_player and IsLoose(record) and not IsInsideSurplus(plan, record) then
+            MoveOut(player, plan, job, pending, record.item)
         end
     end
 
@@ -119,7 +136,7 @@ local function IsAttachedInLoadout(plan, item)
 end
 
 -- An item taken from a tool slot goes back there on unequip
-local function EmptyHand(player, plan, hotbar, item)
+local function EmptyHand(player, plan, job, pending, hotbar, item)
 
     local from_hotbar = IsInHotbar(hotbar, item)
 
@@ -129,6 +146,8 @@ local function EmptyHand(player, plan, hotbar, item)
         ISTimedActionQueue.add(VSZUtilsLib.DetachAction:new(player, item))
     end
 
+    MoveOut(player, plan, job, pending, item)
+
 end
 
 function Applier.RunRemoval(player, job)
@@ -136,11 +155,16 @@ function Applier.RunRemoval(player, job)
     local plan      = Planner.Plan(player, job.loadout)
     local inventory = player:getInventory()
     local hotbar    = getPlayerHotbar(player:getPlayerNum())
+    local pending   = {}
+
+    -- loose surplus first, it only makes the character lighter
+    MoveLoose(player, plan, job, pending)
 
     -- tool slots first, then hands, bags and clothes last
     for index, item in ipairs(Items.List(inventory)) do
         if not player:isHandItem(item) and IsInHotbar(hotbar, item) and not IsKept(plan, item) then
             ISTimedActionQueue.add(VSZUtilsLib.DetachAction:new(player, item))
+            MoveOut(player, plan, job, pending, item)
         end
     end
 
@@ -148,17 +172,15 @@ function Applier.RunRemoval(player, job)
     local secondary = player:getSecondaryHandItem()
 
     if primary ~= nil and not Items.IsKey(primary) and not IsKept(plan, primary) then
-        EmptyHand(player, plan, hotbar, primary)
+        EmptyHand(player, plan, job, pending, hotbar, primary)
     end
 
     if secondary ~= nil and secondary ~= primary and not Items.IsKey(secondary) and not IsKept(plan, secondary) then
-        EmptyHand(player, plan, hotbar, secondary)
+        EmptyHand(player, plan, job, pending, hotbar, secondary)
     end
 
-    TakeOff(player, plan, true)
-    TakeOff(player, plan, false)
-
-    MoveSurplus(player, plan, job)
+    TakeOff(player, plan, job, pending, true)
+    TakeOff(player, plan, job, pending, false)
 
     ISTimedActionQueue.add(ISQueueActionsAction:new(player, Applier.RunDress, job))
 
@@ -170,14 +192,28 @@ local function IsSlotPlace(node)
 
 end
 
-local function Wear(player, plan, bags)
+local function Wear(player, plan, job, bags)
+
+    local inventory = player:getInventory()
 
     for index, node in ipairs(plan.nodes) do
         local record = plan.assigned[node]
 
         if record ~= nil and node.place == "worn" and record.place ~= "worn" then
             if record.item:IsInventoryContainer() == bags then
-                ISTimedActionQueue.add(ISWearClothing:new(player, record.item))
+                local can_wear = record.item:getContainer() == inventory
+
+                -- worn before the next one comes, no pending weight
+                if not can_wear then
+                    can_wear = Move(player, {}, record.item, inventory)
+                end
+
+                if can_wear then
+                    ISTimedActionQueue.add(ISWearClothing:new(player, record.item))
+                else
+                    table.insert(job.no_room, record.item:getDisplayName())
+                    plan.assigned[node] = nil
+                end
             end
         end
     end
@@ -193,20 +229,20 @@ function Applier.RunDress(player, job)
 
     job.plan = plan
 
+    -- clothes first, belts and some clothes add tool slots
+    Wear(player, plan, job, false)
+    Wear(player, plan, job, true)
+
     for index, node in ipairs(plan.nodes) do
         local record = plan.assigned[node]
 
-        if record ~= nil and IsSlotPlace(node) and record.item:getContainer() ~= inventory then
+        if record ~= nil and IsSlotPlace(node) and node.place ~= "worn" and record.item:getContainer() ~= inventory then
             if not Move(player, pending, record.item, inventory) then
                 table.insert(job.no_room, record.item:getDisplayName())
                 plan.assigned[node] = nil
             end
         end
     end
-
-    -- clothes first, belts and some clothes add tool slots
-    Wear(player, plan, false)
-    Wear(player, plan, true)
 
     ISTimedActionQueue.add(ISQueueActionsAction:new(player, Applier.RunFinish, job))
 
@@ -232,7 +268,7 @@ local function FillContents(player, plan, job)
     local inventory = player:getInventory()
     local pending   = {}
 
-    -- parents come first, a bag that did not fit takes its contents with it
+    -- parents first, a bag that did not fit takes its contents
     for index, node in ipairs(plan.nodes) do
         local record = plan.assigned[node]
 
