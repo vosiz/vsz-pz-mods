@@ -1,0 +1,4 @@
+name=[VSZ] Gun Strip
+id=VSZGunStrip
+description=Strip a gun with one click: parts off, magazine out, rounds unloaded, using the vanilla actions.
+versionMin=42.0
