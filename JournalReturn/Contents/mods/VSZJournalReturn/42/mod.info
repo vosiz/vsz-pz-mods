@@ -1,0 +1,5 @@
+name=[VSZ] Skill Recovery Journal - Back Where You Belong
+id=VSZJournalReturn
+description=After reading or writing a Skill Recovery Journal, the journal and the writing tool go back to the container they came from. A writing tool in a nearby container works too.
+require=\SkillRecoveryJournal
+versionMin=42.0

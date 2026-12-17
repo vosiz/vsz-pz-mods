@@ -15,7 +15,7 @@ No known issues. Report problems in [GitHub issues](https://github.com/vosiz/vsz
 - The gun is taken into your inventory first, from a container or the floor
 - Every detachable part comes off, with a screwdriver in hand if you have one
 - The magazine comes out with its rounds still in it
-- Guns without a magazine (shotguns, revolvers) are unloaded into loose rounds
+- Guns without a detachable magazine (tube-fed shotguns, revolvers) are unloaded into loose rounds
 - The chamber is cleared, a jammed gun gets unjammed
 - Everything goes to your inventory, the bare gun stays in your hand
 - Only vanilla timed actions with vanilla times, so it works the same in multiplayer
@@ -25,7 +25,7 @@ Feature status in the [Roadmap](#roadmap).
 ## Roadmap
 - [x] Strip a single firearm
 - [x] Strip several selected firearms
-- [ ] Steam Workshop release
+- [x] Steam Workshop release
 ## Setup
-Enable `[VSZ] Gun Strip` in the mod list. On a dedicated server add `VSZGunStrip` to `Mods=`.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854572199) and enable `[VSZ] Gun Strip` in the mod list. On a dedicated server add `3854572199` to `WorkshopItems=` and `VSZGunStrip` to `Mods=`.
 Manual install: copy `Contents/mods/VSZGunStrip` into your `Zomboid/mods` folder.
