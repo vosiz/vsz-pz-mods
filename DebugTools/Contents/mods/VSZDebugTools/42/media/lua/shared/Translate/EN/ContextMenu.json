@@ -1,0 +1,13 @@
+{
+    "ContextMenu_VSZDebugTools": "Debug Tools",
+    "ContextMenu_VSZDebugTools_Spawn": "Spawn",
+    "ContextMenu_VSZDebugTools_Zombies": "Zombies",
+    "ContextMenu_VSZDebugTools_Ammo": "Ammo boxes (2 of each)",
+    "ContextMenu_VSZDebugTools_Weapons": "Weapons",
+    "ContextMenu_VSZDebugTools_WeaponsCombo": "Combo",
+    "ContextMenu_VSZDebugTools_WeaponsFirearms": "Firearms (2 magazines each)",
+    "ContextMenu_VSZDebugTools_WeaponsMelee": "Melee",
+    "ContextMenu_VSZDebugTools_Kit": "Kit (food, water, mask)",
+    "ContextMenu_VSZDebugTools_Environment": "Environment",
+    "ContextMenu_VSZDebugTools_ClearDay": "Clear day"
+}

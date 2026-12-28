@@ -1,0 +1,4 @@
+name=[VSZ] Debug Tools
+id=VSZDebugTools
+description=Right-click on the ground to spawn zombies, weapons, ammo or a survival kit, or set a clear day, for testing mods and making videos. Singleplayer always, multiplayer only when the server enables it in sandbox options.
+versionMin=42.0
