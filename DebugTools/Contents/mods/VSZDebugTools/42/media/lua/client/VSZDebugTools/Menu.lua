@@ -9,6 +9,33 @@ local Shared = VSZDebugTools.Shared
 
 local ICON = "media/ui/VSZDebugTools/Icon.png"
 
+Menu.extensions = Menu.extensions or {}
+
+-- build(root, player) adds a submenu to the Debug Tools menu
+function Menu.Register(id, build)
+
+    for index, extension in ipairs(Menu.extensions) do
+        if extension.id == id then
+            extension.build = build
+            return
+        end
+    end
+
+    table.insert(Menu.extensions, { id = id, build = build })
+
+end
+
+function Menu.AddExtensions(root, player)
+
+    for index, extension in ipairs(Menu.extensions) do
+        local ok, exc = pcall(extension.build, root, player)
+        if not ok then
+            print(string.format("[VSZDebugTools] menu extension '%s' failed: %s", extension.id, tostring(exc)))
+        end
+    end
+
+end
+
 function Menu.OnZombies(player, count)
 
     sendClientCommand(player, Shared.MODULE, Shared.COMMAND_ZOMBIES, { count = count })
@@ -93,6 +120,7 @@ function Menu.OnFillWorldObjectContextMenu(player_num, context, worldobjects, te
 
     Menu.AddSpawn(root, player)
     Menu.AddEnvironment(root, player)
+    Menu.AddExtensions(root, player)
 
 end
 
