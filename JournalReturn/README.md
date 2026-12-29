@@ -22,6 +22,7 @@ Feature status in the [Roadmap](#roadmap).
 ## Roadmap
 - [x] Return the journal and the writing tool
 - [x] Writing tool from a nearby container
-- [ ] Steam Workshop release
+- [x] Steam Workshop release
 ## Setup
-Manual install: copy `Contents/mods/VSZJournalReturn` into your `Zomboid/mods` folder and enable `[VSZ] Skill Recovery Journal - Back Where You Belong` after Skill Recovery Journal. On a dedicated server add `VSZJournalReturn` to `Mods=`.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866139343) together with Skill Recovery Journal and enable `[VSZ] Skill Recovery Journal - Back Where You Belong` after it in the mod list. On a dedicated server add `2503622437;3866139343` to `WorkshopItems=` and `VSZJournalReturn` after `SkillRecoveryJournal` in `Mods=`.
+Manual install: copy `Contents/mods/VSZJournalReturn` into your `Zomboid/mods` folder instead. Don't use both at once.
