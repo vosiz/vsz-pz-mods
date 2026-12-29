@@ -9,7 +9,7 @@ MIT, use it however you like.
 - [Debug Tools](DebugTools) - right-click test menu: spawn zombies, weapons, ammo or a survival kit, set a clear day; other mods can add their own submenu
 - [Skill Recovery Journal - Back Where You Belong](JournalReturn) - journal and pen go back to their containers after reading or writing
 - [Dismantle Car Fix](DismantleCarFix) - Nepenthe's Dismantle Any Car works on any vehicle again
-- [No Indoor Respawn](https://github.com/vosiz/vsz-pz-norespawn) - no zombies out of thin air in rooms you have explored (own repository)
+- [No Indoor Respawn](NoIndoorRespawn) - no zombies out of thin air in rooms you have explored
 ### Gameplay
 - [Skill Stickers](SkillStickers) - stickers on skill VHS tapes and skill books
 - [LootGoblin](LootGoblin) - tracked storage crates, know what you already have at home

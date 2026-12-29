@@ -1,13 +1,13 @@
 # No Indoor Respawn
 A Project Zomboid (Build 42) mod that stops zombies from appearing out of thin air inside rooms you have already explored, when zombie respawn is turned off.
 ## Motivation
-With respawn off, you can still log in and find zombies inside your base, behind doors that never opened. This is not respawn. The game "populates" a building the first time someone sees it and remembers that per room and per chunk. The per-chunk record stores rooms by their index in the map files, and that index shifts whenever a game update changes the map. After an update, the game thinks parts of rooms you cleared long ago were never populated and fills them again on chunk load. It only does that on floors within one level of a connected player, so the problem can show up days after the update.
+Respawn is off, yet after a game update zombies show up inside your cleared base, behind doors nobody opened. This mod keeps them out.
 This mod is a temporary fix until the game handles it itself. MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42 (tested on 42.22.2)
 - Runs on the server side: singleplayer, hosted and dedicated servers
 ## Bug tracker
-No tracked issues. Report problems in [GitHub issues](https://github.com/vosiz/vsz-pz-norespawn/issues).
+No tracked issues. Report problems in [GitHub issues](https://github.com/vosiz/vsz-pz-mods/issues).
 ## Features
 See [Roadmap](#roadmap).
 ## Roadmap
