@@ -1,0 +1,10 @@
+{
+    "ContextMenu_VSZQoLEssentials_RipAllType": "Rip all (%1)",
+    "ContextMenu_VSZQoLEssentials_CutAllType": "Cut all (%1)",
+    "ContextMenu_VSZQoLEssentials_RipAllCount": "Rip all (%1 items)",
+    "ContextMenu_VSZQoLEssentials_WashEverything": "Wash Everything",
+    "ContextMenu_VSZQoLEssentials_WashEverythingBags": "Wash Everything (incl. bags)",
+    "ContextMenu_VSZQoLEssentials_ReplaceBandage": "Replace Bandage",
+    "ContextMenu_VSZQoLEssentials_LoadAllMagazines": "Load all magazines (%1)",
+    "ContextMenu_VSZQoLEssentials_UnloadAllMagazines": "Unload all magazines (%1)"
+}
