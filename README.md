@@ -8,6 +8,6 @@ MIT, use it however you like.
 - [Gear Loadouts](GearLoadouts) - named gear loadouts, top up what is missing from nearby containers ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853621360))
 - [Gun Strip](GunStrip) - strip a gun with one click: parts off, magazine out, rounds unloaded ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854572199))
 - [Skill Recovery Journal - Back Where You Belong](JournalReturn) - journal and pen go back to their containers after reading or writing
-- [Debug Tools](DebugTools) - right-click test menu: spawn zombies, weapons, ammo or a survival kit, set a clear day
+- [Debug Tools](DebugTools) - right-click test menu: spawn zombies, weapons, ammo or a survival kit, set a clear day; other mods can add their own submenu
 ## Releases
 Each mod is versioned on its own; tags are `<folder>-<version>`, e.g. `SkillStickers-1.0.0`.
