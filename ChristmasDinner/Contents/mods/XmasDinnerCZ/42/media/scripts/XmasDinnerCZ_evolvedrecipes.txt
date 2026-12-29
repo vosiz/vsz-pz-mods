@@ -1,0 +1,26 @@
+module XmasDinnerCZ
+{
+    imports
+    {
+        Base
+    }
+
+    /* Vanilla extras are added from Lua */
+    evolvedrecipe PotatoSaladBowl
+    {
+        BaseItem = XmasDinnerCZ.PotatoSaladBowlBase,
+        MaxItems = 4,
+        ResultItem = XmasDinnerCZ.PotatoSaladBowl,
+        Name = Finish Potato Salad,
+        Template = PotatoSalad,
+    }
+
+    evolvedrecipe PotatoSaladPot
+    {
+        BaseItem = XmasDinnerCZ.PotatoSaladPotBase,
+        MaxItems = 6,
+        ResultItem = XmasDinnerCZ.PotatoSaladPot,
+        Name = Finish Potato Salad,
+        Template = PotatoSalad,
+    }
+}

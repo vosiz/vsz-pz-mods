@@ -16,5 +16,6 @@ MIT, use it however you like.
 - [Gear Loadouts](GearLoadouts) - named gear loadouts, top up what is missing from nearby containers
 - [Gun Strip](GunStrip) - strip a gun with one click: parts off, magazine out, rounds unloaded
 - [QoL Essentials](QoLEssentials) - rip all, soap from the cupboard, wash everything, load all magazines, items back where they came from, cooking basics
+- [Czech Christmas Dinner](ChristmasDinner) - schnitzels, potato salad and carp for Christmas Eve
 ## Releases
 Each mod is versioned on its own; tags are `<folder>-<version>`, e.g. `SkillStickers-1.0.0`.

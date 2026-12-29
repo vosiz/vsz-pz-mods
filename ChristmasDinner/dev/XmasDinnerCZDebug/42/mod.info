@@ -1,0 +1,5 @@
+name=[VSZ] Czech Christmas Dinner - Debug Kit
+id=XmasDinnerCZDebug
+description=Local test kit: adds a Christmas Dinner submenu to the Debug Tools menu (tools, ingredients, ready-made and legacy items, learn recipes).
+require=\VSZDebugTools,\XmasDinnerCZ
+versionMin=42.0

@@ -1,0 +1,282 @@
+module XmasDinnerCZ
+{
+    imports
+    {
+        Base
+    }
+
+    item Breadcrumbs
+    {
+        DisplayName = Breadcrumbs,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.1,
+        Icon = XDCZ_Breadcrumbs,
+        HungerChange = -10.0,
+        UnhappyChange = 10,
+        ThirstChange = 5,
+        Carbohydrates = 33.0,
+        Proteins = 6.0,
+        Lipids = 2.0,
+        Calories = 177.0,
+        FoodType = NoExplicit,
+    }
+
+    /* Oven-baked values, pan frying adds fat */
+    item ChickenSchnitzel
+    {
+        DisplayName = Chicken Schnitzel,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.4,
+        Icon = XDCZ_ChickenSchnitzel,
+        WorldStaticModel = ChickenFried_Ground,
+        EvolvedRecipe = Sandwich:10|Cooked;Burger:10|Cooked,
+        FoodType = Poultry,
+        DangerousUncooked = true,
+        BadInMicrowave = true,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 15,
+        MinutesToBurn = 30,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -40.0,
+        Carbohydrates = 25.0,
+        Lipids = 19.0,
+        Proteins = 37.0,
+        Calories = 425.0,
+        CookingSound = FryingFood,
+    }
+
+    /* Oven-baked values, pan frying adds fat */
+    item PorkSchnitzel
+    {
+        DisplayName = Pork Schnitzel,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.4,
+        Icon = XDCZ_PorkSchnitzel,
+        WorldStaticModel = ChickenFried_Ground,
+        EvolvedRecipe = Sandwich:10|Cooked;Burger:10|Cooked,
+        FoodType = Meat,
+        DangerousUncooked = true,
+        BadInMicrowave = true,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 25,
+        MinutesToBurn = 35,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -55.0,
+        Carbohydrates = 16.0,
+        Lipids = 20.0,
+        Proteins = 22.0,
+        Calories = 335.0,
+        CookingSound = FryingFood,
+    }
+
+    item ChickenSchnitzelInPan
+    {
+        DisplayName = Pan with Chicken Schnitzel,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = XDCZ_PanSchnitzel,
+        CantEat = true,
+        BadInMicrowave = true,
+        IsCookable = true,
+        ReplaceOnUse = Base.Pan,
+        MinutesToCook = 5,
+        MinutesToBurn = 15,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -40.0,
+        CookingSound = FryingFood,
+        Tags = base:hasmetal,
+    }
+
+    item PorkSchnitzelInPan
+    {
+        DisplayName = Pan with Pork Schnitzel,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = XDCZ_PanSchnitzel,
+        CantEat = true,
+        BadInMicrowave = true,
+        IsCookable = true,
+        ReplaceOnUse = Base.Pan,
+        MinutesToCook = 10,
+        MinutesToBurn = 20,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -55.0,
+        CookingSound = FryingFood,
+        Tags = base:hasmetal,
+    }
+
+    item PotatoSaladBowlBase
+    {
+        DisplayName = Potato Salad,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.6,
+        Icon = XDCZ_PotatoSaladBowl,
+        HungerChange = -40.0,
+        UnhappyChange = -10,
+        BoredomChange = -5,
+        ReplaceOnUse = Base.Bowl,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        Carbohydrates = 40.0,
+        Lipids = 30.0,
+        Proteins = 6.0,
+        Calories = 450.0,
+        FoodType = NoExplicit,
+        EatType = 2handbowl,
+        StaticModel = BowlSalad_Ground,
+        WorldStaticModel = Salad_Ground,
+    }
+
+    item PotatoSaladBowl
+    {
+        DisplayName = Potato Salad,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.6,
+        Icon = XDCZ_PotatoSaladBowl,
+        HungerChange = -40.0,
+        UnhappyChange = -10,
+        BoredomChange = -5,
+        ReplaceOnUse = Base.Bowl,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        Carbohydrates = 40.0,
+        Lipids = 30.0,
+        Proteins = 6.0,
+        Calories = 450.0,
+        FoodType = NoExplicit,
+        EatType = 2handbowl,
+        StaticModel = BowlSalad_Ground,
+        WorldStaticModel = Salad_Ground,
+    }
+
+    item PotatoSaladPotBase
+    {
+        DisplayName = Pot of Potato Salad,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 2.5,
+        Icon = XDCZ_PotatoSaladPot,
+        HungerChange = -200.0,
+        UnhappyChange = -10,
+        BoredomChange = -5,
+        ReplaceOnUse = Base.Pot,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        Carbohydrates = 200.0,
+        Lipids = 150.0,
+        Proteins = 30.0,
+        Calories = 2250.0,
+        FoodType = NoExplicit,
+    }
+
+    item PotatoSaladPot
+    {
+        DisplayName = Pot of Potato Salad,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 2.5,
+        Icon = XDCZ_PotatoSaladPot,
+        HungerChange = -200.0,
+        UnhappyChange = -10,
+        BoredomChange = -5,
+        ReplaceOnUse = Base.Pot,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        Carbohydrates = 200.0,
+        Lipids = 150.0,
+        Proteins = 30.0,
+        Calories = 2250.0,
+        FoodType = NoExplicit,
+    }
+
+    /* Nutrition for the base weight, scaled to the fish size */
+    item Carp
+    {
+        DisplayName = Common Carp,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.4,
+        Icon = XDCZ_Carp,
+        EatType = 2handforced,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        GoodHot = true,
+        IsCookable = true,
+        OnCreate = Fishing.onCreateFish,
+        RemoveUnhappinessWhenCooked = true,
+        MinutesToCook = 20,
+        MinutesToBurn = 60,
+        DaysFresh = 4,
+        DaysTotallyRotten = 8,
+        HungerChange = -15.0,
+        UnhappyChange = 20,
+        Calories = 230.0,
+        Carbohydrates = 0.0,
+        Lipids = 10.0,
+        Proteins = 32.0,
+        StaticModel = LargemouthBass_Ground,
+        WorldStaticModel = LargemouthBass_Ground,
+        CookingSound = FryingFood,
+        Tags = base:fishmeat;base:uncutfish,
+    }
+
+    /* Oven-baked values, pan frying adds fat */
+    item FishSchnitzel
+    {
+        DisplayName = Breaded Fish Fillet,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.3,
+        Icon = XDCZ_FishSchnitzel,
+        EvolvedRecipe = Sandwich:10|Cooked;Burger:10|Cooked,
+        FoodType = Fish,
+        DangerousUncooked = true,
+        BadInMicrowave = true,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 15,
+        MinutesToBurn = 30,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -35.0,
+        Carbohydrates = 16.0,
+        Lipids = 15.0,
+        Proteins = 24.0,
+        Calories = 294.0,
+        CookingSound = FryingFood,
+    }
+
+    item FishSchnitzelInPan
+    {
+        DisplayName = Pan with Breaded Fish Fillet,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.8,
+        Icon = XDCZ_PanSchnitzel,
+        CantEat = true,
+        BadInMicrowave = true,
+        IsCookable = true,
+        ReplaceOnUse = Base.Pan,
+        MinutesToCook = 5,
+        MinutesToBurn = 15,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -35.0,
+        CookingSound = FryingFood,
+        Tags = base:hasmetal,
+    }
+}

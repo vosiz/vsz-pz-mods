@@ -1,0 +1,62 @@
+module XmasDinnerCZGift
+{
+    imports
+    {
+        Base
+    }
+
+    /* Sum of the contents */
+    item TestPackage
+    {
+        DisplayCategory = Container,
+        ItemType = base:normal,
+        Weight = 21.8,
+        Icon = XDCZ_GiftPackage,
+        WorldStaticModel = Present4,
+    }
+
+    /* Enough for every recipe once */
+    craftRecipe UnpackTestPackage
+    {
+        timedAction = Making,
+        time = 20,
+        Tags = InHandCraft,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [XmasDinnerCZGift.TestPackage],
+        }
+        outputs
+        {
+            item 1 Base.Bowl,
+            item 1 Base.Whisk,
+            item 12 Base.Egg,
+            item 1 Base.OilVegetable,
+            item 1 Base.MayonnaiseEmpty,
+            item 1 Base.CheeseGrater,
+            item 2 Base.Bread,
+            item 2 Base.BreadSlices,
+            item 2 Base.ChickenFillet,
+            item 2 Base.PorkChop,
+            item 1 Base.Butter,
+            item 1 Base.Flour2,
+            item 1 Base.Pan,
+            item 14 Base.Potato,
+            item 2 Base.Onion,
+            item 5 Base.Bowl,
+            item 1 Base.Pot,
+            item 1 Base.Saucepan,
+            item 1 Base.Ladle,
+            item 2 XmasDinnerCZ.Carp,
+            item 1 XmasDinnerCZ.ChristmasRecipesMag,
+            item 1 Base.KitchenKnife,
+            item 1 Base.MayonnaiseFull,
+            item 1 Base.Pickles,
+            item 2 Base.Carrots,
+            item 1 Base.Peas,
+            item 1 Base.Mustard,
+            item 2 Base.HamSlice,
+            item 2 Base.EggBoiled,
+        }
+    }
+}

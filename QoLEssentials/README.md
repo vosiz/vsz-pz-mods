@@ -31,8 +31,9 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Load and unload all magazines
 - [x] Items return to their containers
 - [x] Mayonnaise and boiled potatoes
-- [ ] Steam Workshop release
+- [x] Steam Workshop release
 ## Setup
-Manual install: copy `Contents/mods/VSZQoLEssentials` and UtilsLib's `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder and enable `[VSZ] UtilsLib` and `[VSZ] QoL Essentials`. On a dedicated server add `VSZUtilsLib;VSZQoLEssentials` to `Mods=`, UtilsLib first.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866063157) and enable `[VSZ] UtilsLib` and `[VSZ] QoL Essentials` in the mod list. On a dedicated server add `3853151885;3866063157` to `WorkshopItems=` and `VSZUtilsLib;VSZQoLEssentials` to `Mods=`, UtilsLib first.
+Manual install: copy `Contents/mods/VSZQoLEssentials` and UtilsLib's `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.
 
 `Load all magazines` does the same job as the Reload All Magazines mod; use one of them, not both.
