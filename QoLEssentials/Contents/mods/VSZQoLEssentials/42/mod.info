@@ -1,0 +1,5 @@
+name=[VSZ] QoL Essentials
+id=VSZQoLEssentials
+description=Small things the game should do on its own: rip all clothing in one click, rags on the floor, soap from nearby containers, wash everything, replace bandage, load all magazines, items taken from nearby containers go back, homemade mayonnaise and boiled potatoes.
+require=\VSZUtilsLib
+versionMin=42.0

@@ -25,9 +25,10 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Clear day
 - [x] Multiplayer sandbox option
 - [x] Menu extensions for other mods
-- [ ] Steam Workshop release
+- [x] Steam Workshop release
 ## Setup
-Manual install: copy `Contents/mods/VSZDebugTools` into your `Zomboid/mods` folder and enable `[VSZ] Debug Tools`. On a dedicated server add `VSZDebugTools` to `Mods=` and set `Enable in multiplayer` in the sandbox options (`VSZDebugTools.EnableInMultiplayer = true`).
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866033776) and enable `[VSZ] Debug Tools` in the mod list. On a dedicated server add `3866033776` to `WorkshopItems=` and `VSZDebugTools` to `Mods=`, and set `Enable in multiplayer` in the sandbox options (`VSZDebugTools.EnableInMultiplayer = true`).
+Manual install: copy `Contents/mods/VSZDebugTools` into your `Zomboid/mods` folder.
 
 Modders: add `require=\VSZDebugTools` to your `mod.info` and register a function that builds your submenu:
 ```lua
