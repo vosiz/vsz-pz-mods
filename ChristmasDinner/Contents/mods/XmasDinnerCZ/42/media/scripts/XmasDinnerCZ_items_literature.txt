@@ -1,0 +1,21 @@
+module XmasDinnerCZ
+{
+    imports
+    {
+        Base
+    }
+
+    item ChristmasRecipesMag
+    {
+        DisplayCategory = RecipeResource,
+        ItemType = base:literature,
+        Weight = 0.5,
+        Icon = XDCZ_ChristmasRecipesMag,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = MakeBreadcrumbsFromLoaf;MakeBreadcrumbsFromSlice;BreadChickenSchnitzel;BreadPorkSchnitzel;BreadFishSchnitzel;PreparePotatoSaladBowl;PreparePotatoSaladPot;DividePotatoSaladPot,
+        StaticModel = Magazine,
+        WorldStaticModel = MagazineCook4Ground,
+        Tags = base:magazine,
+    }
+}

@@ -1,0 +1,15 @@
+module Base
+{
+    /* No vanilla action stirs in a pot */
+    timedAction XmasDinnerCZ_MixingPot
+    {
+        metabolics = HeavyDomestic,
+        actionAnim = MixingBowl,
+        sound = CraftPrepareCooking,
+        prop1 = Base.Spoon,
+        prop2 = Base.Pot,
+        muscleStrainFactor = 0.0025,
+        muscleStrainSkill = Strength,
+        muscleStrainParts = Hand_R;ForeArm_R;UpperArm_R,
+    }
+}

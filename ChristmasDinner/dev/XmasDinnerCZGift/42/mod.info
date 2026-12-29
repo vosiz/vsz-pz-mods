@@ -1,0 +1,5 @@
+name=[VSZ] Czech Christmas Dinner - Gift Package (dev test kit)
+id=XmasDinnerCZGift
+description=Development test kit, not published yet (later released as the gift package mod). Drops a test package with everything needed for the Czech Christmas Dinner recipes into the Rosewood fire station kitchen.
+require=\XmasDinnerCZ
+versionMin=42.0

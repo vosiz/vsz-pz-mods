@@ -1,0 +1,344 @@
+module XmasDinnerCZ
+{
+    imports
+    {
+        Base
+    }
+
+    craftRecipe MakeHomemadeMayonnaise
+    {
+        timedAction = MixingBowl,
+        time = 80,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep flags[IsEmpty],
+            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
+            item 1 tags[base:egg] flags[IsUncookedFoodItem;ItemCount],
+            item 1 tags[base:oil],
+        }
+        outputs
+        {
+            item 3 XmasDinnerCZ.HomemadeMayonnaise,
+        }
+    }
+
+    craftRecipe PourMayonnaiseIntoJar
+    {
+        timedAction = Making,
+        time = 30,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        inputs
+        {
+            item 1 [Base.Spoon;Base.SpoonForged;Base.Spoon_Bone;Base.Spoon_Gold;Base.Spoon_Silver;Base.PlasticSpoon;Base.WoodenSpoon;Base.Spork;Base.Fork;Base.ForkForged;Base.Fork_Bone;Base.Fork_Gold;Base.Fork_Silver;Base.PlasticFork;Base.WoodenFork;Base.ButterKnife;Base.ButterKnife_Gold;Base.ButterKnife_Silver;Base.PlasticKnife;Base.KnifeParing;Base.KnifePocket;Base.SmallKnife;Base.SteakKnife;Base.KitchenKnife;Base.KitchenKnifeForged;Base.Handiknife;Base.Multitool;Base.SwitchKnife;Base.KnifeButterfly] mode:keep,
+            item 1 [Base.MayonnaiseEmpty] flags[IsEmpty],
+            item 3 [XmasDinnerCZ.HomemadeMayonnaise] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.MayonnaiseFull,
+        }
+    }
+
+    craftRecipe MakeBreadcrumbsFromLoaf
+    {
+        timedAction = Making,
+        time = 100,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:3,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:2,
+        inputs
+        {
+            item 1 tags[base:grater] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Bread;Base.Baguette],
+        }
+        outputs
+        {
+            item 3 XmasDinnerCZ.Breadcrumbs,
+        }
+    }
+
+    craftRecipe MakeBreadcrumbsFromSlice
+    {
+        timedAction = Making,
+        time = 40,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:1,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:2,
+        inputs
+        {
+            item 1 tags[base:grater] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.BreadSlices;Base.BunsHamburger_single;Base.BunsHotdog_single;Base.Toast;Base.BagelPlain;Base.BagelPoppy;Base.BagelSesame],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.Breadcrumbs,
+        }
+    }
+
+    craftRecipe BreadChickenSchnitzel
+    {
+        timedAction = MixingBowl,
+        time = 60,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:4,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep flags[IsEmpty],
+            item 1 [Base.ChickenFillet] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 tags[base:flour],
+            item 1 tags[base:egg] flags[IsUncookedFoodItem;ItemCount],
+            item 1 [XmasDinnerCZ.Breadcrumbs],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.ChickenSchnitzel,
+        }
+    }
+
+    craftRecipe BreadPorkSchnitzel
+    {
+        timedAction = MixingBowl,
+        time = 60,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:4,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep flags[IsEmpty],
+            item 1 [Base.PorkChop] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 tags[base:flour],
+            item 1 tags[base:egg] flags[IsUncookedFoodItem;ItemCount],
+            item 1 [XmasDinnerCZ.Breadcrumbs],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.PorkSchnitzel,
+        }
+    }
+
+    craftRecipe BreadFishSchnitzel
+    {
+        timedAction = MixingBowl,
+        time = 60,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:4,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:keep flags[IsEmpty],
+            item 1 [Base.FishFillet] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+            item 1 tags[base:flour],
+            item 1 tags[base:egg] flags[IsUncookedFoodItem;ItemCount],
+            item 1 [XmasDinnerCZ.Breadcrumbs],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.FishSchnitzel,
+        }
+    }
+
+    craftRecipe PutSchnitzelInPan
+    {
+        timedAction = Making,
+        time = 20,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        inputs
+        {
+            item 1 [Base.Pan] mode:destroy,
+            item 1 tags[base:bakingfat],
+            item 1 [XmasDinnerCZ.ChickenSchnitzel;XmasDinnerCZ.PorkSchnitzel;XmasDinnerCZ.FishSchnitzel] mappers[panType] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+        }
+        outputs
+        {
+            item 1 mapper:panType,
+        }
+        itemMapper panType
+        {
+            XmasDinnerCZ.ChickenSchnitzelInPan = XmasDinnerCZ.ChickenSchnitzel,
+            XmasDinnerCZ.PorkSchnitzelInPan = XmasDinnerCZ.PorkSchnitzel,
+            XmasDinnerCZ.FishSchnitzelInPan = XmasDinnerCZ.FishSchnitzel,
+        }
+    }
+
+    craftRecipe TakeSchnitzelOutOfPan
+    {
+        timedAction = Making,
+        OnCreate = XmasDinnerCZ.Schnitzel.OnTakeOutOfPan,
+        time = 20,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:3,
+        inputs
+        {
+            item 1 [XmasDinnerCZ.ChickenSchnitzelInPan;XmasDinnerCZ.PorkSchnitzelInPan;XmasDinnerCZ.FishSchnitzelInPan] mappers[schnitzelType] flags[IsCookedFoodItem;InheritFoodAge;InheritCooked;ItemCount],
+        }
+        outputs
+        {
+            item 1 mapper:schnitzelType,
+            item 1 Base.Pan,
+        }
+        itemMapper schnitzelType
+        {
+            XmasDinnerCZ.ChickenSchnitzel = XmasDinnerCZ.ChickenSchnitzelInPan,
+            XmasDinnerCZ.PorkSchnitzel = XmasDinnerCZ.PorkSchnitzelInPan,
+            XmasDinnerCZ.FishSchnitzel = XmasDinnerCZ.FishSchnitzelInPan,
+        }
+    }
+
+    /* Food amounts without ItemCount are hunger units */
+    craftRecipe PreparePotatoSaladBowl
+    {
+        timedAction = MixingBowl,
+        time = 120,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:6,
+        inputs
+        {
+            item 1 [Base.Bowl] mode:destroy flags[IsEmpty],
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[SharpnessCheck],
+            item 2 [XmasDinnerCZ.BoiledPotato] flags[InheritFoodAge;ItemCount],
+            item 10 [XmasDinnerCZ.HomemadeMayonnaise;Base.MayonnaiseFull],
+            item 3 [Base.Onion],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.PotatoSaladBowlBase,
+        }
+    }
+
+    /* Food amounts without ItemCount are hunger units */
+    craftRecipe PreparePotatoSaladPot
+    {
+        timedAction = XmasDinnerCZ_MixingPot,
+        time = 120,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:6,
+        inputs
+        {
+            item 1 [Base.Pot] mode:destroy flags[IsEmpty],
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[SharpnessCheck],
+            item 10 [XmasDinnerCZ.BoiledPotato] flags[InheritFoodAge;ItemCount],
+            item 30 [XmasDinnerCZ.HomemadeMayonnaise;Base.MayonnaiseFull],
+            item 10 [Base.Onion],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.PotatoSaladPotBase,
+        }
+    }
+
+    craftRecipe DividePotatoSaladPot
+    {
+        timedAction = Making,
+        time = 60,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        NeedToBeLearn = true,
+        AutoLearnAny = Cooking:6,
+        inputs
+        {
+            item 1 [Base.Ladle;Base.Spoon;Base.SpoonForged;Base.Spoon_Bone;Base.Spoon_Gold;Base.Spoon_Silver;Base.PlasticSpoon;Base.WoodenSpoon;Base.Spork;Base.Fork;Base.ForkForged;Base.Fork_Bone;Base.Fork_Gold;Base.Fork_Silver;Base.PlasticFork;Base.WoodenFork;Base.ButterKnife;Base.ButterKnife_Gold;Base.ButterKnife_Silver;Base.PlasticKnife;Base.KnifeParing;Base.KnifePocket;Base.SmallKnife;Base.SteakKnife;Base.KitchenKnife;Base.KitchenKnifeForged;Base.Handiknife;Base.Multitool;Base.SwitchKnife;Base.KnifeButterfly;Base.BreadKnife;Base.LargeKnife;Base.KnifeSushi;Base.KnifeFillet;Base.HuntingKnife;Base.HuntingKnifeForged;Base.MeatCleaver;Base.MeatCleaverForged] mode:keep,
+            item 4 [Base.Bowl] mode:destroy flags[IsEmpty;ItemCount],
+            item 1 [XmasDinnerCZ.PotatoSaladPotBase;XmasDinnerCZ.PotatoSaladPot] flags[InheritFood;InheritFoodAge;ItemCount],
+        }
+        outputs
+        {
+            item 4 XmasDinnerCZ.PotatoSaladBowl,
+            item 1 Base.Pot,
+        }
+    }
+
+    craftRecipe PutPotatoesInPot
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        inputs
+        {
+            item 1 [Base.Pot] mode:destroy flags[ItemCount],
+            -fluid 1.5 categories[Water] mode:mixture,
+            item 10 [Base.Potato] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.PotOfPotatoes,
+        }
+    }
+
+    craftRecipe PutPotatoesInSaucepan
+    {
+        timedAction = MixingBowl,
+        time = 50,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        inputs
+        {
+            item 1 [Base.Saucepan] mode:destroy flags[ItemCount],
+            -fluid 0.6 categories[Water] mode:mixture,
+            item 4 [Base.Potato] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
+        }
+        outputs
+        {
+            item 1 XmasDinnerCZ.SaucepanOfPotatoes,
+        }
+    }
+
+    craftRecipe DrainPotatoesFromPot
+    {
+        timedAction = EmptyPan,
+        time = 40,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:3,
+        inputs
+        {
+            item 1 [XmasDinnerCZ.PotOfPotatoes] flags[IsCookedFoodItem;InheritFoodAge;InheritCooked;ItemCount],
+        }
+        outputs
+        {
+            item 10 XmasDinnerCZ.BoiledPotato,
+            item 1 Base.Pot,
+        }
+    }
+
+    craftRecipe DrainPotatoesFromSaucepan
+    {
+        timedAction = EmptyPan,
+        time = 40,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:3,
+        inputs
+        {
+            item 1 [XmasDinnerCZ.SaucepanOfPotatoes] flags[IsCookedFoodItem;InheritFoodAge;InheritCooked;ItemCount],
+        }
+        outputs
+        {
+            item 4 XmasDinnerCZ.BoiledPotato,
+            item 1 Base.Saucepan,
+        }
+    }
+}
