@@ -1,0 +1,5 @@
+{
+    "Sandbox_VSZDebugTools": "[VSZ] Debug Tools",
+    "Sandbox_VSZDebugTools_EnableInMultiplayer": "Enable in multiplayer",
+    "Sandbox_VSZDebugTools_EnableInMultiplayer_tooltip": "Lets every player on this server use the Debug Tools menu: spawn zombies, weapons, ammo and a survival kit, set a clear day.<br>Singleplayer is always enabled."
+}

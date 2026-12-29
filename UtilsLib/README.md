@@ -1,7 +1,7 @@
 # UtilsLib
 Shared code for [VSZ] Project Zomboid (Build 42) mods. Does nothing on its own; other mods require it.
 ## Motivation
-Several of my mods need the same pieces: drawing extra marks over item icons, knowing which skill a tape or book teaches, extra lines in item tooltips, working with storage containers and the hotbar, logging with a mod prefix. Instead of copying them into every mod, they live here once. Other modders are welcome to use it too. The API only grows: nothing gets renamed or removed, so a mod built on an older version keeps working.
+My mods kept needing the same bits of code, so instead of copying them from mod to mod they live here. Does nothing on its own, it just makes the other mods work. Modders are welcome to use it too; the API only grows, nothing gets renamed or removed.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42
@@ -19,6 +19,8 @@ No tracked issues. Report problems in [GitHub issues](https://github.com/vosiz/v
 - `ContainerButtonOverlay` - draw your own marks over container buttons in the loot window
 - `NearbyContainers` - the containers the loot window shows, floor included
 - `DetachAction` - take an item off a tool slot (belt, holster, back) with the right animation
+- `EvolvedRecipes` - add an ingredient to an evolved recipe (salads, soups) from Lua
+- `LootDistribution` - add an item to a vanilla loot list
 
 Feature status in the [Roadmap](#roadmap).
 ## Roadmap
@@ -29,6 +31,7 @@ Feature status in the [Roadmap](#roadmap).
 - [x] Container ids, names and icons
 - [x] Container button menu and overlays
 - [x] Nearby containers and hotbar detach
+- [x] Evolved recipe ingredients and loot lists
 - [x] Steam Workshop release
 ## Setup
 Players: subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853151885) and enable `[VSZ] UtilsLib` together with the mod that needs it. On a dedicated server add `3853151885` to `WorkshopItems=` and `VSZUtilsLib` to `Mods=`, before the mods that need it. Manual install: copy `Contents/mods/VSZUtilsLib` into your `Zomboid/mods` folder.
@@ -153,3 +156,31 @@ local containers = VSZUtilsLib.NearbyContainers.ForPlayer(player:getPlayerNum(),
 ISTimedActionQueue.add(VSZUtilsLib.DetachAction:new(player, item))
 ```
 The game's `ISDetachItemHotbar` waits for an animation event that only comes when the slot animation was picked before the action starts. This action picks it when it starts, so several detaches can wait in the queue at once.
+
+**EvolvedRecipes** (shared)
+```lua
+require "VSZUtilsLib/EvolvedRecipes"
+
+local EvolvedRecipes = VSZUtilsLib.EvolvedRecipes
+
+local recipes = EvolvedRecipes.FindByResults({ "MyMod.MySaladBowl" })
+EvolvedRecipes.AddIngredient(recipes, "MySalad", "Base.Pickles", 2, false)
+```
+Run it when the file loads, like the game's own recipe scripts.
+- `FindByResults(result_full_types)` - the evolved recipes that make one of the given items
+- `AddIngredient(recipes, template, full_type, use, cooked)` - lets the item go into the recipes, `use` hunger points per addition, `cooked` when it has to be cooked first; returns `false` when the item doesn't exist
+- `KeysUseFullType()` - whether this game version keys recipe ingredients by full type (`Base.Pickles`) or by name (`Pickles`); `AddIngredient` handles it for you
+
+**LootDistribution** (server)
+```lua
+require "VSZUtilsLib/LootDistribution"
+
+local function OnPreDistributionMerge()
+
+    VSZUtilsLib.LootDistribution.AddToProcedural("BookstoreCooking", "MyMod.MyMagazine", 1)
+
+end
+
+Events.OnPreDistributionMerge.Add(OnPreDistributionMerge)
+```
+- `AddToProcedural(list_name, full_type, weight)` - adds the item to a vanilla procedural loot list; returns `false` when the list doesn't exist

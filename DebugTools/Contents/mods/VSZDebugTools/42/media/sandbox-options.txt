@@ -1,0 +1,4 @@
+VERSION = 1,
+
+option VSZDebugTools.EnableInMultiplayer
+{type = boolean, default = false, page = VSZDebugTools, translation = VSZDebugTools_EnableInMultiplayer,}

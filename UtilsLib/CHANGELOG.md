@@ -2,11 +2,15 @@
 
 ## Current version
 
+### 1.3.0 - Recipes and loot
+- evolved recipe ingredients
+- loot list items
+
+## History
+
 ### 1.2.0 - Nearby containers and hotbar detach
 - nearby containers
 - hotbar detach action
-
-## History
 
 ### 1.1.0 - Tooltips and containers
 - item tooltip lines
