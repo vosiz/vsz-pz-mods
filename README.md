@@ -9,5 +9,6 @@ MIT, use it however you like.
 - [Gun Strip](GunStrip) - strip a gun with one click: parts off, magazine out, rounds unloaded ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854572199))
 - [Skill Recovery Journal - Back Where You Belong](JournalReturn) - journal and pen go back to their containers after reading or writing
 - [Debug Tools](DebugTools) - right-click test menu: spawn zombies, weapons, ammo or a survival kit, set a clear day; other mods can add their own submenu ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866033776))
+- [QoL Essentials](QoLEssentials) - rip all, soap from the cupboard, wash everything, load all magazines, items back where they came from, cooking basics
 ## Releases
 Each mod is versioned on its own; tags are `<folder>-<version>`, e.g. `SkillStickers-1.0.0`.
