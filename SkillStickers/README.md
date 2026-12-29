@@ -1,7 +1,7 @@
 # Skill Stickers
 A Project Zomboid (Build 42) mod that puts stickers on skill VHS tapes and skill books, so you can tell at a glance which skill they teach and how much a tape is worth.
 ## Motivation
-All VHS tapes look the same in the inventory, and you only find out what a tape teaches by reading its title or watching it. Skill books are a bit better, but in a long list of loot they still blend together. A small sticker with the skill's pictogram fixes that.
+Every VHS tape looks the same. You find out what it teaches by reading the title or by sitting through it. Skill books are a bit better, until they drown in a long loot list. A small sticker with the skill's pictogram, and you know at a glance.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42
