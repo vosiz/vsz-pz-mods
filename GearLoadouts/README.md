@@ -1,7 +1,7 @@
 # Gear Loadouts
 A Project Zomboid (Build 42) mod: save your complete gear as named loadouts and switch between them with one click, topping up whatever is missing from nearby containers.
 ## Motivation
-I change gear all the time: a Looter set with a bag, a fanny pack full of small things, a weapon on the back and a flashlight on the belt; a Home set for working around the base; a Shooter set with a bandolier and a holster. Switching by hand means a dozen trips between crates, and sooner or later the spare flashlight stays at home. Outfit mods only cover clothes. This one covers everything you carry, and when something is missing it simply takes what is at hand, so you can walk to the next crate and click again.
+Looter set with a bag and a fanny pack full of small stuff. Home set for working around the base. Shooter set with a bandolier and a holster. Switching by hand means a dozen trips between crates, and the spare flashlight stays at home anyway. Outfit mods only do clothes. This one does everything you carry, and when something is missing, it takes what's at hand.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42

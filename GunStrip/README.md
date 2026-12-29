@@ -1,7 +1,7 @@
 # Gun Strip
 A Project Zomboid (Build 42) mod: strip a gun with one click. Parts off, magazine out, rounds unloaded, using the vanilla actions.
 ## Motivation
-Guns found in the world come with random attachments and a loaded magazine. Taking all of that off means a separate click for every part, then the magazine, then the rounds, gun by gun. When I sort the armory back to stock, that is a lot of clicking for something the character can do on his own. This mod queues the same vanilla actions for you, nothing more.
+Every gun you find comes with a random scope, a laser or some other junk on it. Taking it all off is a click per part, then the magazine, then the rounds, gun by gun. Sorting the armory back to stock turns into a clicking marathon. Your character can do that on his own, so now he does.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42

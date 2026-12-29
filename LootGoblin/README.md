@@ -1,7 +1,7 @@
 # LootGoblin
 A Project Zomboid (Build 42) mod for hoarders: mark your storage crates as tracked and always know what you already have at home and where.
 ## Motivation
-After a few weeks in a base you stop remembering what is in which crate. You find a book or a tool on a run and have no idea whether you already have it at home, so you either drag home a second one or keep a list on paper. LootGoblin keeps that list for you, and it works the way I already did it by hand: the things you have at home get set as Unwanted, so the game greys them out wherever you find them.
+A few weeks in and you have no idea what's in which crate. Found a skill book on a run, do you have it at home already? Is this your third hammer? You either drag home another one or keep a list on paper. LootGoblin keeps the list for you: whatever you have at home is marked Unwanted, so the game greys it out wherever you find it.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42

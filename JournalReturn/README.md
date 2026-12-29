@@ -1,7 +1,7 @@
 # Skill Recovery Journal - Back Where You Belong
 A Project Zomboid (Build 42) add-on for [Skill Recovery Journal](https://steamcommunity.com/sharedfiles/filedetails/?id=2503622437): after reading or writing, the journal and the writing tool go back to the container they came from.
 ## Motivation
-Vanilla puts a book back into its crate after you read it. The journal stays in your inventory, and so does the pen, so after every session they had to be carried back by hand. This mod adds the same return step vanilla uses for books, nothing more. It is not a bug fix, the journal never did this.
+Read a book and the game puts it back on the shelf. Read your journal and it stays in your pocket, pen included. Every session, back to the crate by hand. Not anymore.
 MIT, use it however you like.
 ## Requirements
 - Project Zomboid Build 42
