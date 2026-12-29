@@ -1,6 +1,4 @@
 {
-    "MakeHomemadeMayonnaise": "Make Homemade Mayonnaise",
-    "PourMayonnaiseIntoJar": "Pour Mayonnaise into Jar",
     "MakeBreadcrumbsFromLoaf": "Grate Breadcrumbs from Loaf",
     "MakeBreadcrumbsFromSlice": "Grate Breadcrumbs from Slice",
     "BreadChickenSchnitzel": "Bread Chicken Schnitzel",
@@ -12,8 +10,6 @@
     "PreparePotatoSaladPot": "Prepare Potato Salad (Pot)",
     "DividePotatoSaladPot": "Divide Potato Salad into Bowls",
     "FinishPotatoSalad": "Finish Potato Salad",
-    "PutPotatoesInPot": "Put Potatoes in Pot",
-    "PutPotatoesInSaucepan": "Put Potatoes in Saucepan",
-    "DrainPotatoesFromPot": "Drain Boiled Potatoes (Pot)",
-    "DrainPotatoesFromSaucepan": "Drain Boiled Potatoes (Saucepan)"
+    "DrainLegacyPotatoesFromPot": "Drain Boiled Potatoes (Pot)",
+    "DrainLegacyPotatoesFromSaucepan": "Drain Boiled Potatoes (Saucepan)"
 }

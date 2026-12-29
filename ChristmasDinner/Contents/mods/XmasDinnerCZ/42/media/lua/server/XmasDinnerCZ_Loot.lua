@@ -1,9 +1,10 @@
-require "Items/ProceduralDistributions"
-require "XmasDinnerCZ/Utils"
+require "VSZUtilsLib/Logger"
+require "VSZUtilsLib/LootDistribution"
 
 XmasDinnerCZ = XmasDinnerCZ or {}
 
-local Utils = XmasDinnerCZ.Utils
+local LootDistribution = VSZUtilsLib.LootDistribution
+local log              = VSZUtilsLib.Logger.New("XmasDinnerCZ")
 
 local MAGAZINE = "XmasDinnerCZ.ChristmasRecipesMag"
 
@@ -21,13 +22,10 @@ function Loot.OnPreDistributionMerge()
 
     for index, loot in ipairs(MAGAZINE_LOOT) do
 
-        local distribution = ProceduralDistributions.list[loot.List]
+        local added = LootDistribution.AddToProcedural(loot.List, MAGAZINE, loot.Weight)
 
-        if distribution ~= nil then
-            table.insert(distribution.items, MAGAZINE)
-            table.insert(distribution.items, loot.Weight)
-        else
-            Utils.Log(string.format("loot list not found: %s", loot.List))
+        if not added then
+            log:Info(string.format("loot list not found: %s", loot.List))
         end
 
     end

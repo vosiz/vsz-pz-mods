@@ -5,28 +5,9 @@ module XmasDinnerCZ
         Base
     }
 
-    /* Raw egg, spoils fast */
-    item HomemadeMayonnaise
-    {
-        DisplayCategory = Food,
-        ItemType = base:food,
-        Weight = 0.1,
-        Icon = XDCZ_HomemadeMayonnaise,
-        EvolvedRecipe = Sandwich:2;Burger:2;Hotdog:2;Salad:2;Rice:2;Pasta:2;Taco:2;Burrito:2,
-        Spice = true,
-        DaysFresh = 2,
-        DaysTotallyRotten = 4,
-        HungerChange = -10.0,
-        UnhappyChange = 5,
-        Carbohydrates = 0.0,
-        Proteins = 2.0,
-        Lipids = 110.0,
-        Calories = 1000.0,
-        FoodType = NoExplicit,
-    }
-
     item Breadcrumbs
     {
+        DisplayName = Breadcrumbs,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.1,
@@ -44,6 +25,7 @@ module XmasDinnerCZ
     /* Oven-baked values, pan frying adds fat */
     item ChickenSchnitzel
     {
+        DisplayName = Chicken Schnitzel,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.4,
@@ -70,6 +52,7 @@ module XmasDinnerCZ
     /* Oven-baked values, pan frying adds fat */
     item PorkSchnitzel
     {
+        DisplayName = Pork Schnitzel,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.4,
@@ -95,6 +78,7 @@ module XmasDinnerCZ
 
     item ChickenSchnitzelInPan
     {
+        DisplayName = Pan with Chicken Schnitzel,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 1.9,
@@ -114,6 +98,7 @@ module XmasDinnerCZ
 
     item PorkSchnitzelInPan
     {
+        DisplayName = Pan with Pork Schnitzel,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 1.9,
@@ -133,6 +118,7 @@ module XmasDinnerCZ
 
     item PotatoSaladBowlBase
     {
+        DisplayName = Potato Salad,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.6,
@@ -155,6 +141,7 @@ module XmasDinnerCZ
 
     item PotatoSaladBowl
     {
+        DisplayName = Potato Salad,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.6,
@@ -177,6 +164,7 @@ module XmasDinnerCZ
 
     item PotatoSaladPotBase
     {
+        DisplayName = Pot of Potato Salad,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 2.5,
@@ -196,6 +184,7 @@ module XmasDinnerCZ
 
     item PotatoSaladPot
     {
+        DisplayName = Pot of Potato Salad,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 2.5,
@@ -213,74 +202,10 @@ module XmasDinnerCZ
         FoodType = NoExplicit,
     }
 
-    /* Cookable only to reheat it */
-    item BoiledPotato
-    {
-        DisplayCategory = Food,
-        ItemType = base:food,
-        Weight = 0.2,
-        Icon = XDCZ_BoiledPotato,
-        GoodHot = true,
-        IsCookable = true,
-        MinutesToCook = 10,
-        MinutesToBurn = 40,
-        CookingSound = BoilingFood,
-        HungerChange = -22.0,
-        UnhappyChange = -5,
-        BoredomChange = -3,
-        ThirstChange = -7.0,
-        DaysFresh = 3,
-        DaysTotallyRotten = 6,
-        EvolvedRecipe = Omelette:9;Soup:18;Stew:18;Pie:18;Stir fry:18;Salad:9,
-        FoodType = Vegetables,
-        Carbohydrates = 36.0,
-        Proteins = 3.8,
-        Lipids = 0.2,
-        Calories = 160.0,
-        Tags = base:alreadycooked;base:hidecooked,
-    }
-
-    item PotOfPotatoes
-    {
-        DisplayCategory = Food,
-        ItemType = base:food,
-        Weight = 3.5,
-        Icon = XDCZ_PotOfPotatoes,
-        CantEat = true,
-        BadInMicrowave = true,
-        IsCookable = true,
-        CookingSound = BoilingFood,
-        ReplaceOnUse = Base.Pot,
-        MinutesToCook = 25,
-        MinutesToBurn = 60,
-        DaysFresh = 3,
-        DaysTotallyRotten = 6,
-        HungerChange = -220.0,
-        Tags = base:hasmetal,
-    }
-
-    item SaucepanOfPotatoes
-    {
-        DisplayCategory = Food,
-        ItemType = base:food,
-        Weight = 1.8,
-        Icon = XDCZ_SaucepanOfPotatoes,
-        CantEat = true,
-        BadInMicrowave = true,
-        IsCookable = true,
-        CookingSound = BoilingFood,
-        ReplaceOnUse = Base.Saucepan,
-        MinutesToCook = 20,
-        MinutesToBurn = 50,
-        DaysFresh = 3,
-        DaysTotallyRotten = 6,
-        HungerChange = -88.0,
-        Tags = base:hasmetal,
-    }
-
     /* Nutrition for the base weight, scaled to the fish size */
     item Carp
     {
+        DisplayName = Common Carp,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.4,
@@ -312,6 +237,7 @@ module XmasDinnerCZ
     /* Oven-baked values, pan frying adds fat */
     item FishSchnitzel
     {
+        DisplayName = Breaded Fish Fillet,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 0.3,
@@ -336,6 +262,7 @@ module XmasDinnerCZ
 
     item FishSchnitzelInPan
     {
+        DisplayName = Pan with Breaded Fish Fillet,
         DisplayCategory = Food,
         ItemType = base:food,
         Weight = 1.8,

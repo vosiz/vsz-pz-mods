@@ -5,44 +5,6 @@ module XmasDinnerCZ
         Base
     }
 
-    craftRecipe MakeHomemadeMayonnaise
-    {
-        timedAction = MixingBowl,
-        time = 80,
-        Tags = AnySurfaceCraft;Cooking,
-        category = Cooking,
-        xpAward = Cooking:5,
-        inputs
-        {
-            item 1 [Base.Bowl;Base.ClayBowl] mode:keep flags[IsEmpty],
-            item 1 tags[base:mixingutensil] mode:keep flags[MayDegradeVeryLight],
-            item 1 tags[base:egg] flags[IsUncookedFoodItem;ItemCount],
-            item 1 tags[base:oil],
-        }
-        outputs
-        {
-            item 3 XmasDinnerCZ.HomemadeMayonnaise,
-        }
-    }
-
-    craftRecipe PourMayonnaiseIntoJar
-    {
-        timedAction = Making,
-        time = 30,
-        Tags = AnySurfaceCraft;Cooking,
-        category = Cooking,
-        inputs
-        {
-            item 1 [Base.Spoon;Base.SpoonForged;Base.Spoon_Bone;Base.Spoon_Gold;Base.Spoon_Silver;Base.PlasticSpoon;Base.WoodenSpoon;Base.Spork;Base.Fork;Base.ForkForged;Base.Fork_Bone;Base.Fork_Gold;Base.Fork_Silver;Base.PlasticFork;Base.WoodenFork;Base.ButterKnife;Base.ButterKnife_Gold;Base.ButterKnife_Silver;Base.PlasticKnife;Base.KnifeParing;Base.KnifePocket;Base.SmallKnife;Base.SteakKnife;Base.KitchenKnife;Base.KitchenKnifeForged;Base.Handiknife;Base.Multitool;Base.SwitchKnife;Base.KnifeButterfly] mode:keep,
-            item 1 [Base.MayonnaiseEmpty] flags[IsEmpty],
-            item 3 [XmasDinnerCZ.HomemadeMayonnaise] flags[ItemCount],
-        }
-        outputs
-        {
-            item 1 Base.MayonnaiseFull,
-        }
-    }
-
     craftRecipe MakeBreadcrumbsFromLoaf
     {
         timedAction = Making,
@@ -215,8 +177,8 @@ module XmasDinnerCZ
         {
             item 1 [Base.Bowl] mode:destroy flags[IsEmpty],
             item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[SharpnessCheck],
-            item 2 [XmasDinnerCZ.BoiledPotato] flags[InheritFoodAge;ItemCount],
-            item 10 [XmasDinnerCZ.HomemadeMayonnaise;Base.MayonnaiseFull],
+            item 2 [VSZQoLEssentials.BoiledPotato;XmasDinnerCZ.BoiledPotato] flags[InheritFoodAge;ItemCount],
+            item 10 [VSZQoLEssentials.HomemadeMayonnaise;XmasDinnerCZ.HomemadeMayonnaise;Base.MayonnaiseFull],
             item 3 [Base.Onion],
         }
         outputs
@@ -239,8 +201,8 @@ module XmasDinnerCZ
         {
             item 1 [Base.Pot] mode:destroy flags[IsEmpty],
             item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[SharpnessCheck],
-            item 10 [XmasDinnerCZ.BoiledPotato] flags[InheritFoodAge;ItemCount],
-            item 30 [XmasDinnerCZ.HomemadeMayonnaise;Base.MayonnaiseFull],
+            item 10 [VSZQoLEssentials.BoiledPotato;XmasDinnerCZ.BoiledPotato] flags[InheritFoodAge;ItemCount],
+            item 30 [VSZQoLEssentials.HomemadeMayonnaise;XmasDinnerCZ.HomemadeMayonnaise;Base.MayonnaiseFull],
             item 10 [Base.Onion],
         }
         outputs
@@ -270,43 +232,8 @@ module XmasDinnerCZ
         }
     }
 
-    craftRecipe PutPotatoesInPot
-    {
-        timedAction = MixingBowl,
-        time = 50,
-        Tags = AnySurfaceCraft;Cooking,
-        category = Cooking,
-        inputs
-        {
-            item 1 [Base.Pot] mode:destroy flags[ItemCount],
-            -fluid 1.5 categories[Water] mode:mixture,
-            item 10 [Base.Potato] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
-        }
-        outputs
-        {
-            item 1 XmasDinnerCZ.PotOfPotatoes,
-        }
-    }
-
-    craftRecipe PutPotatoesInSaucepan
-    {
-        timedAction = MixingBowl,
-        time = 50,
-        Tags = AnySurfaceCraft;Cooking,
-        category = Cooking,
-        inputs
-        {
-            item 1 [Base.Saucepan] mode:destroy flags[ItemCount],
-            -fluid 0.6 categories[Water] mode:mixture,
-            item 4 [Base.Potato] flags[IsUncookedFoodItem;InheritFoodAge;ItemCount],
-        }
-        outputs
-        {
-            item 1 XmasDinnerCZ.SaucepanOfPotatoes,
-        }
-    }
-
-    craftRecipe DrainPotatoesFromPot
+    /* Legacy pots from 1.0.0 give the new potatoes */
+    craftRecipe DrainLegacyPotatoesFromPot
     {
         timedAction = EmptyPan,
         time = 40,
@@ -319,12 +246,13 @@ module XmasDinnerCZ
         }
         outputs
         {
-            item 10 XmasDinnerCZ.BoiledPotato,
+            item 10 VSZQoLEssentials.BoiledPotato,
             item 1 Base.Pot,
         }
     }
 
-    craftRecipe DrainPotatoesFromSaucepan
+    /* Legacy pots from 1.0.0 give the new potatoes */
+    craftRecipe DrainLegacyPotatoesFromSaucepan
     {
         timedAction = EmptyPan,
         time = 40,
@@ -337,7 +265,7 @@ module XmasDinnerCZ
         }
         outputs
         {
-            item 4 XmasDinnerCZ.BoiledPotato,
+            item 4 VSZQoLEssentials.BoiledPotato,
             item 1 Base.Saucepan,
         }
     }

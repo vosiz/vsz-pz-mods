@@ -7,6 +7,7 @@ module XmasDinnerCZ
 
     item ChristmasRecipesMag
     {
+        DisplayName = Magazine: Czech Christmas Dinner,
         DisplayCategory = RecipeResource,
         ItemType = base:literature,
         Weight = 0.5,
