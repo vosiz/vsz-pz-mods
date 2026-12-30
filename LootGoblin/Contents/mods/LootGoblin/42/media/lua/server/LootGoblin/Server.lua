@@ -101,9 +101,20 @@ local function SameFaction(name_a, name_b)
 
 end
 
+-- Kahlua has no next()
+local function HasAny(map)
+
+    for key, value in pairs(map) do
+        return true
+    end
+
+    return false
+
+end
+
 local function IsAbandoned(record)
 
-    return next(record.owners) == nil and record.shared_by == nil
+    return not HasAny(record.owners) and record.shared_by == nil
 
 end
 
